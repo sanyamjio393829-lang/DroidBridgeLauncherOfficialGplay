@@ -142,14 +142,14 @@ public final class LauncherDiagnosticLog {
                 Log.e("LauncherDiagnosticLog", "Could not append diagnostics", exception);
             }
         }
+    }
 
-        private static void copy(@NonNull File source, @NonNull File target) throws IOException {
-            try (java.io.FileInputStream input = new java.io.FileInputStream(source);
-                 FileOutputStream output = new FileOutputStream(target, false)) {
-                byte[] buffer = new byte[32 * 1024];
-                int count;
-                while ((count = input.read(buffer)) != -1) output.write(buffer, 0, count);
-            }
+    private static void copy(@NonNull File source, @NonNull File target) throws IOException {
+        try (java.io.FileInputStream input = new java.io.FileInputStream(source);
+             FileOutputStream output = new FileOutputStream(target, false)) {
+            byte[] buffer = new byte[32 * 1024];
+            int count;
+            while ((count = input.read(buffer)) != -1) output.write(buffer, 0, count);
         }
     }
 }
