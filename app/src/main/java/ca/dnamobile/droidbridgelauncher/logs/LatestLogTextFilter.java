@@ -8,7 +8,8 @@ public final class LatestLogTextFilter {
     private static final int MAX_LINE_LENGTH = 32_768;
     private static final Pattern ANSI_ESCAPE = Pattern.compile("\\u001B\\[[;\\d]*[ -/]*[@-~]");
     private static final Pattern TOKEN = Pattern.compile(
-            "(?i)(bearer\\s+|(?:access[_-]?token|refresh[_-]?token|client[_-]?secret|authorization)\\s*[=:]\\s*)[^\\s,;]+"
+            "(?i)(authorization\\s*[=:]\\s*bearer\\s+|bearer\\s+|"
+                    + "(?:access[_-]?token|refresh[_-]?token|client[_-]?secret|authorization)\\s*[=:]\\s*)[^\\s,;]+"
     );
 
     private LatestLogTextFilter() {
